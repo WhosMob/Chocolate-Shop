@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --color-cream-50: #FFFDFB;
+  --color-cream-100: #FFF8F0;
+  --color-cream-200: #FFEFDE;
+  --color-cream-300: #FFE4C8;
+  --color-cream-400: #FFD5A8;
+  --color-cream-500: #F5C68A;
+
+  --color-cocoa-50: #F9F3EE;
+  --color-cocoa-100: #E8D5C4;
+  --color-cocoa-200: #D4B89E;
+  --color-cocoa-300: #C09A78;
+  --color-cocoa-400: #A87D5C;
+  --color-cocoa-500: #8B6544;
+  --color-cocoa-600: #6E4E35;
+  --color-cocoa-700: #523A28;
+  --color-cocoa-800: #3D2B1E;
+  --color-cocoa-900: #2A1D14;
+
+  --color-blush-50: #FFF5F5;
+  --color-blush-100: #FFE8E8;
+  --color-blush-200: #FFD0D0;
+  --color-blush-300: #F5A8A8;
+  --color-blush-400: #E88080;
+  --color-blush-500: #D46060;
+
+  --color-sage-50: #F4F7F4;
+  --color-sage-100: #E0EBE0;
+  --color-sage-200: #C0D4C0;
+  --color-sage-300: #9BB89B;
+  --color-sage-400: #7A9E7A;
+
+  --color-sand-50: #FBF8F5;
+  --color-sand-100: #F3ECE3;
+  --color-sand-200: #E8DDD0;
+  --color-sand-300: #D4C4B0;
+  --color-sand-400: #B8A48C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream-100);
+  color: var(--color-cocoa-800);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dark body,
+html.dark body {
+  background-color: var(--color-cocoa-900);
+  color: var(--color-cream-100);
+}
+
+* {
+  -webkit-touch-callout: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-cocoa-800);
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: var(--color-cream-50);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-200);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: var(--color-cocoa-800);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cocoa-200);
+  border-radius: 3px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-cocoa-600);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cocoa-300);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cocoa-500);
+}
