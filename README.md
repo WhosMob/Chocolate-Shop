@@ -1,16 +1,64 @@
-# React + Vite
+# 🍫 Maison du Chocolat
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A bilingual (English / Persian) chocolate shop e-commerce demo built with React. Browse handcrafted chocolates, filter by category, search, and manage your cart with a fully responsive, themeable UI.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Bilingual EN / FA** — full translations with automatic RTL support for Persian
+- **Light / Dark mode** — theme preference saved to `localStorage`
+- **Product catalog** — 12 products across 3 categories (Dark, Milk, White) with search and category filtering
+- **Shopping cart** — add, remove, update quantities; persists between sessions via `localStorage`
+- **Responsive layout** — desktop navbar + footer, mobile bottom navigation and sticky checkout bars
+- **Accessible touch targets** — 44px minimum tap areas throughout
 
-## React Compiler
+## 🛠 Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [Zustand](https://zustand-demo.pmnd.rs/) (state management)
+- [react-i18next](https://react.i18next.com/) + [i18next-browser-languagedetector](https://github.com/i18next/i18next-browser-languagedetector)
+- [React Router v7](https://reactrouter.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open `http://localhost:5173`.
+
+## 📦 Scripts
+
+| Command            | Description                    |
+| ------------------ | ------------------------------ |
+| `npm run dev`      | Start the Vite dev server      |
+| `npm run build`    | Build for production           |
+| `npm run preview`  | Preview the production build   |
+| `npm run lint`     | Run ESLint                     |
+
+## 🌍 Localization
+
+- English strings: `src/locales/en/translation.json`
+- Persian strings: `src/locales/fa/translation.json`
+
+The default language is English. Switching to Persian enables RTL and applies the Vazirmatn typeface.
+
+## 📁 Project Structure
+
+```
+src/
+├── components/   # Navbar, BottomNav, Footer, ProductCard, CartItem, LanguageSwitcher
+├── data/         # Product catalog
+├── hooks/        # useProducts, useTheme
+├── layout/       # Shared app layout
+├── locales/      # en / fa translations
+├── pages/        # Home, Products, ProductDetail, Cart, AboutUs
+├── store/        # Zustand cart store
+└── utils/        # formatPrice, cn helpers
+```
+
+## 🔑 Environment Variables
+
+None required. The app runs out of the box.
