@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "cart": "Cart"
+  },
+  "home": {
+    "heroTag": "Artisan Chocolate",
+    "heroTitle1": "Little moments of",
+    "heroTitle2": "sweetness",
+    "heroDesc": "Handcrafted from the finest cacao beans, each piece is a small luxury made to bring joy to your everyday.",
+    "exploreCollection": "Explore Collection",
+    "categories": "Categories",
+    "discover": "Discover",
+    "ourCategories": "Our Categories",
+    "explore": "Explore",
+    "ctaTitle": "The Perfect Gift Awaits",
+    "ctaDesc": "Whether it's a special occasion or just because, our handcrafted chocolate collections make every moment sweeter.",
+    "shopNow": "Shop Now"
+  },
+  "products": {
+    "title": "Our Collection",
+    "subtitle": "Discover our handcrafted selection of premium chocolates.",
+    "search": "Search chocolates...",
+    "all": "All",
+    "showing": "Showing {{count}} product",
+    "showingPlural": "Showing {{count}} products",
+    "noResults": "No chocolates found.",
+    "clearFilters": "Clear filters"
+  },
+  "product": {
+    "notFound": "Product Not Found",
+    "notFoundDesc": "The chocolate you are looking for does not exist.",
+    "backToShop": "Back to Shop",
+    "addToCart": "Add to Cart",
+    "continueShopping": "Continue Shopping",
+    "organic": "Organic Ingredients",
+    "handcrafted": "Handcrafted",
+    "freeShipping": "Free Shipping",
+    "giftWrapping": "Gift Wrapping",
+    "chocolate": "chocolate"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "itemCount": "{{count}} item in your cart",
+    "itemCountPlural": "{{count}} items in your cart",
+    "clearCart": "Clear Cart",
+    "emptyTitle": "Your Cart is Empty",
+    "emptyDesc": "Looks like you haven't added any chocolates yet. Browse our collection and treat yourself.",
+    "startShopping": "Start Shopping",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "continueShopping": "Continue Shopping"
+  },
+  "about": {
+    "whoWeAre": "Who We Are",
+    "whoWeAreTitle": "Simple Ingredients, Bold Flavors",
+    "whoWeAreDesc1": "We work directly with cacao farmers to source single-origin beans. Each batch is roasted and tempered in-house to bring out depth and character.",
+    "whoWeAreDesc2": "No shortcuts. No fillers. Just chocolate done right.",
+    "journey": "Journey",
+    "ourStory": "Our Story",
+    "storyDesc": "It started in a small kitchen with a simple idea — chocolate should taste like something real. From our first batch of hand-dipped truffles to the full collection we craft today, the approach hasn't changed. We source the best beans, take our time, and make every piece by hand.",
+    "getInTouch": "Get in Touch",
+    "letsConnect": "Let's Connect",
+    "getInTouchDesc": "Questions, wholesale inquiries, or just want to say hi — we'd love to hear from you."
+  },
+  "footer": {
+    "description": "Artisan chocolates crafted with passion. Each piece is a symphony of flavors, designed to delight your senses.",
+    "quickLinks": "Quick Links",
+    "categories": "Categories",
+    "contact": "Contact",
+    "darkChocolate": "Dark Chocolate",
+    "milkChocolate": "Milk Chocolate",
+    "whiteChocolate": "White Chocolate",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "categories": {
+    "dark": "Dark Chocolate",
+    "milk": "Milk Chocolate",
+    "white": "White Chocolate"
+  }
+}

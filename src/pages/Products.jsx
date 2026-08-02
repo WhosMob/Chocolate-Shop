@@ -1,11 +1,13 @@
 import { useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/useProducts';
 import { categories } from '../data/products';
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { t } = useTranslation();
   const {
     products,
     searchQuery,
@@ -36,10 +38,10 @@ export default function Products() {
       {/* Header */}
       <div className="mb-6 sm:mb-12">
         <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold text-cocoa-800 dark:text-cream-50 mb-2 sm:mb-3">
-          Our Collection
+          {t('products.title')}
         </h1>
         <p className="text-cocoa-400 dark:text-cocoa-300 text-sm sm:text-base">
-          Discover our handcrafted selection of premium chocolates.
+          {t('products.subtitle')}
         </p>
       </div>
 
@@ -51,7 +53,7 @@ export default function Products() {
           </svg>
           <input
             type="text"
-            placeholder="Search chocolates..."
+            placeholder={t('products.search')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-11 pr-4 min-h-[46px] bg-white dark:bg-cocoa-800 border border-sand-200 dark:border-cocoa-700 rounded-full text-cocoa-700 dark:text-cream-100 placeholder-cocoa-300 dark:placeholder-cocoa-500 focus:outline-none focus:border-cocoa-300 dark:focus:border-cocoa-500 focus:ring-2 focus:ring-cocoa-100 dark:focus:ring-cocoa-700 transition-all text-sm shadow-sm"
@@ -59,7 +61,7 @@ export default function Products() {
         </div>
       </div>
 
-      {/* Category Filter - Horizontal scroll on mobile */}
+      {/* Category Filter */}
       <div className="mb-6 sm:mb-10 -mx-4 sm:mx-0 px-4 sm:px-0">
         <div className="flex sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0 scrollbar-hide">
           <button
@@ -70,19 +72,19 @@ export default function Products() {
                 : 'bg-white dark:bg-cocoa-800 text-cocoa-500 dark:text-cocoa-300 hover:bg-cream-50 dark:hover:bg-cocoa-700 border border-sand-200 dark:border-cocoa-700 shadow-sm'
             }`}
           >
-            All
+            {t('products.all')}
           </button>
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`flex-shrink-0 px-5 min-h-[40px] rounded-full text-sm font-medium transition-all duration-200 capitalize ${
+              className={`flex-shrink-0 px-5 min-h-[40px] rounded-full text-sm font-medium transition-all duration-200 ${
                 selectedCategory === cat.id
                   ? 'bg-cocoa-700 dark:bg-cream-100 text-cream-50 dark:text-cocoa-800 shadow-sm'
                   : 'bg-white dark:bg-cocoa-800 text-cocoa-500 dark:text-cocoa-300 hover:bg-cream-50 dark:hover:bg-cocoa-700 border border-sand-200 dark:border-cocoa-700 shadow-sm'
               }`}
             >
-              {cat.name.replace(' Chocolate', '')}
+              {t(`categories.${cat.id}`)}
             </button>
           ))}
         </div>
@@ -90,10 +92,12 @@ export default function Products() {
 
       {/* Results Count */}
       <p className="text-cocoa-400 dark:text-cocoa-300 text-sm mb-5">
-        Showing {products.length} product{products.length !== 1 ? 's' : ''}
+        {products.length === 1
+          ? t('products.showing', { count: products.length })
+          : t('products.showingPlural', { count: products.length })}
       </p>
 
-      {/* Products Grid - Pinterest Masonry */}
+      {/* Products Grid */}
       {products.length > 0 ? (
         <div className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-5">
           {products.map((product) => (
@@ -102,7 +106,7 @@ export default function Products() {
         </div>
       ) : (
         <div className="text-center py-20 bg-white dark:bg-cocoa-800 rounded-3xl shadow-sm transition-colors duration-300">
-          <p className="text-cocoa-400 dark:text-cocoa-300 text-lg mb-4">No chocolates found.</p>
+          <p className="text-cocoa-400 dark:text-cocoa-300 text-lg mb-4">{t('products.noResults')}</p>
           <button
             onClick={() => {
               setSearchQuery('');
@@ -111,7 +115,7 @@ export default function Products() {
             }}
             className="text-blush-400 hover:text-blush-500 dark:hover:text-blush-300 text-sm font-medium underline underline-offset-4 min-h-[44px] inline-flex items-center"
           >
-            Clear filters
+            {t('products.clearFilters')}
           </button>
         </div>
       )}

@@ -12,7 +12,7 @@ const products = [
     category: 'dark',
     image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&h=600&fit=crop',
     description: 'An intense 85% cacao dark chocolate bar with notes of roasted coffee and blackberry. Hand-crafted from single-origin Ecuadorian beans, each square melts on your tongue with a velvety finish.',
-    badge: 'Bestseller',
+    badge: '',
   },
   {
     id: 2,
@@ -21,7 +21,7 @@ const products = [
     category: 'dark',
     image: 'https://images.unsplash.com/photo-1548907040-4baa42d10919?w=600&h=600&fit=crop',
     description: 'Dark chocolate truffles dusted with cocoa powder. Each piece is hand-rolled and filled with a rich ganache made from 72% dark chocolate and heavy cream.',
-    badge: 'Premium',
+    badge: '',
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const products = [
     category: 'milk',
     image: 'https://images.unsplash.com/photo-1575377427642-087cf684f29d?w=600&h=600&fit=crop',
     description: 'Premium milk chocolate studded with whole Piedmont hazelnuts. Roasted to perfection and enrobed in a silky 40% milk chocolate shell.',
-    badge: 'New',
+    badge: '',
   },
   {
     id: 5,
@@ -71,7 +71,7 @@ const products = [
     category: 'milk',
     image: 'https://images.unsplash.com/photo-1548907040-4baa42d10919?w=600&h=600&fit=crop',
     description: 'Soft caramel centers wrapped in creamy milk chocolate and finished with a drizzle of dark chocolate. Melt-in-your-mouth perfection.',
-    badge: 'Popular',
+    badge: '',
   },
   {
     id: 9,

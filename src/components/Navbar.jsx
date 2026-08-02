@@ -1,28 +1,36 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import useCartStore from '../store/useCartStore';
 import { useTheme } from '../hooks/useTheme';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const totalItems = useCartStore((s) => s.totalItems);
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
+  const { t, i18n } = useTranslation();
+
+  const lang = i18n.language?.split('-')[0] || 'en';
 
   const links = [
-    { to: '/', label: 'Home' },
-    { to: '/products', label: 'Shop' },
-    { to: '/about', label: 'About' },
+    { to: `/${lang}`, label: t('nav.home') },
+    { to: `/${lang}/products`, label: t('nav.shop') },
+    { to: `/${lang}/about`, label: t('nav.about') },
   ];
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => {
+    if (path === `/${lang}`) return location.pathname === `/${lang}` || location.pathname === `/${lang}/`;
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-cream-50/80 dark:bg-cocoa-900/90 backdrop-blur-xl border-b border-sand-200/60 dark:border-cocoa-700/60 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 lg:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group py-2 min-h-[44px]">
+          <Link to={`/${lang}`} className="flex items-center gap-2.5 group py-2 min-h-[44px]">
             <span className="text-xl sm:text-2xl">🍫</span>
             <span className="font-display text-lg sm:text-xl font-semibold text-cocoa-700 dark:text-cream-100 tracking-wide group-hover:text-cocoa-500 dark:group-hover:text-cream-300 transition-colors">
               Maison
@@ -48,6 +56,8 @@ export default function Navbar() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-2">
+            <LanguageSwitcher />
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -66,7 +76,7 @@ export default function Navbar() {
             </button>
 
             <Link
-              to="/cart"
+              to={`/${lang}/cart`}
               className="relative p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-cocoa-400 dark:text-cocoa-300 hover:text-cocoa-600 dark:hover:text-cream-100 hover:bg-cream-200/50 dark:hover:bg-cocoa-700/40 rounded-full transition-all duration-200"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -82,6 +92,8 @@ export default function Navbar() {
 
           {/* Mobile Actions */}
           <div className="flex items-center gap-1 md:hidden">
+            <LanguageSwitcher />
+
             <button
               onClick={toggleTheme}
               className="p-3 min-h-[44px] min-w-[44px] flex items-center justify-center text-cocoa-400 dark:text-cocoa-300 hover:text-cocoa-600 dark:hover:text-cream-100 rounded-full transition-all active:scale-90"
@@ -98,7 +110,7 @@ export default function Navbar() {
               )}
             </button>
             <Link
-              to="/cart"
+              to={`/${lang}/cart`}
               className="relative p-3 min-h-[44px] min-w-[44px] flex items-center justify-center text-cocoa-400 dark:text-cocoa-300 hover:text-cocoa-600 dark:hover:text-cream-100 rounded-full transition-all active:scale-90"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>

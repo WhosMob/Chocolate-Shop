@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useProduct } from '../hooks/useProducts';
 import useCartStore from '../store/useCartStore';
 import { formatPrice } from '../utils/helpers';
@@ -8,21 +9,23 @@ export default function ProductDetail() {
   const navigate = useNavigate();
   const product = useProduct(id);
   const addItem = useCartStore((s) => s.addItem);
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.split('-')[0] || 'en';
 
   if (!product) {
     return (
       <div className="py-32 px-5 text-center">
         <h2 className="font-display text-2xl font-bold text-cocoa-800 dark:text-cream-50 mb-4">
-          Product Not Found
+          {t('product.notFound')}
         </h2>
         <p className="text-cocoa-400 dark:text-cocoa-300 mb-8">
-          The chocolate you are looking for does not exist.
+          {t('product.notFoundDesc')}
         </p>
         <button
-          onClick={() => navigate('/products')}
+          onClick={() => navigate(`/${lang}/products`)}
           className="px-8 min-h-[48px] bg-cocoa-700 dark:bg-cream-100 hover:bg-cocoa-600 dark:hover:bg-white text-cream-50 dark:text-cocoa-800 font-medium rounded-full transition-all duration-300 text-sm inline-flex items-center justify-center"
         >
-          Back to Shop
+          {t('product.backToShop')}
         </button>
       </div>
     );
@@ -32,12 +35,12 @@ export default function ProductDetail() {
     <div className="py-6 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-28 sm:pb-12">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-cocoa-400 dark:text-cocoa-300 mb-6 sm:mb-8">
-        <Link to="/" className="hover:text-cocoa-600 dark:hover:text-cream-100 transition-colors py-2 min-h-[44px] flex items-center">
-          Home
+        <Link to={`/${lang}`} className="hover:text-cocoa-600 dark:hover:text-cream-100 transition-colors py-2 min-h-[44px] flex items-center">
+          {t('nav.home')}
         </Link>
         <span className="text-cocoa-300 dark:text-cocoa-600">/</span>
-        <Link to="/products" className="hover:text-cocoa-600 dark:hover:text-cream-100 transition-colors py-2 min-h-[44px] flex items-center">
-          Shop
+        <Link to={`/${lang}/products`} className="hover:text-cocoa-600 dark:hover:text-cream-100 transition-colors py-2 min-h-[44px] flex items-center">
+          {t('nav.shop')}
         </Link>
         <span className="text-cocoa-300 dark:text-cocoa-600">/</span>
         <span className="text-cocoa-600 dark:text-cream-200 truncate max-w-[120px] sm:max-w-none">{product.name}</span>
@@ -61,7 +64,7 @@ export default function ProductDetail() {
         {/* Details */}
         <div className="flex flex-col justify-center">
           <span className="text-blush-400 dark:text-blush-300 text-xs font-medium tracking-[0.2em] uppercase mb-3">
-            {product.category} chocolate
+            {t(`categories.${product.category}`)}
           </span>
 
           <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold text-cocoa-800 dark:text-cream-50 mb-3 sm:mb-4">
@@ -85,24 +88,24 @@ export default function ProductDetail() {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              Add to Cart
+              {t('product.addToCart')}
             </button>
 
             <button
-              onClick={() => navigate('/products')}
+              onClick={() => navigate(`/${lang}/products`)}
               className="px-8 min-h-[48px] border border-cocoa-300 dark:border-cocoa-600 hover:border-cocoa-400 dark:hover:border-cocoa-500 text-cocoa-600 dark:text-cocoa-200 hover:text-cocoa-700 dark:hover:text-cream-100 font-medium rounded-full transition-all duration-300 text-sm tracking-wide"
             >
-              Continue Shopping
+              {t('product.continueShopping')}
             </button>
           </div>
 
           {/* Features */}
           <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-sand-200 dark:border-cocoa-700 grid grid-cols-2 gap-3 sm:gap-4">
             {[
-              { icon: '🌿', label: 'Organic Ingredients' },
-              { icon: '✨', label: 'Handcrafted' },
-              { icon: '📦', label: 'Free Shipping' },
-              { icon: '🎁', label: 'Gift Wrapping' },
+              { icon: '🌿', label: t('product.organic') },
+              { icon: '✨', label: t('product.handcrafted') },
+              { icon: '📦', label: t('product.freeShipping') },
+              { icon: '🎁', label: t('product.giftWrapping') },
             ].map((feature) => (
               <div key={feature.label} className="flex items-center gap-2.5 py-1">
                 <span className="text-base sm:text-lg">{feature.icon}</span>
@@ -126,7 +129,7 @@ export default function ProductDetail() {
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
-            Add to Cart
+            {t('product.addToCart')}
           </button>
         </div>
       </div>
