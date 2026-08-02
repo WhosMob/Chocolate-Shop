@@ -1,4 +1,4 @@
-# 🍫 Maison du Chocolat
+# 🍫 The Chocolat Shop!
 
 A bilingual (English / Persian) chocolate shop e-commerce demo built with React. Browse handcrafted chocolates, filter by category, search, and manage your cart with a fully responsive, themeable UI.
 
